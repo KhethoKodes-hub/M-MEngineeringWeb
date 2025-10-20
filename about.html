@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | M&M Engineering | Professional Engineering Solutions</title>
+        <link rel="icon" href="assets/MMLogo.png" type="image/png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #f39c12;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+            color: white;
+            padding: 150px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(243, 156, 18, 0.03) 50px,
+                    rgba(243, 156, 18, 0.03) 51px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(243, 156, 18, 0.03) 50px,
+                    rgba(243, 156, 18, 0.03) 51px
+                );
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        /* About Company Section */
+        .about-company {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #f39c12;
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 20px rgba(243, 156, 18, 0.2);
+        }
+
+        .highlight-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .mission-vision-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .mission, .vision {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #f39c12;
+        }
+
+        .mission h2, .vision h2 {
+            color: #f39c12;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission ul, .vision ul {
+            list-style-type: none;
+        }
+
+        .mission li, .vision li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .mission li::before, .vision li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .values h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a2e;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid #f39c12;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        /* Leadership Section */
+        .leadership {
+            background: #f8f9fa;
+            padding: 5rem 2rem;
+        }
+
+        .leadership-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .leadership h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .leadership p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: #666;
+        }
+
+        .leader-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            border-left: 5px solid #f39c12;
+        }
+
+        .leader-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .leader-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-title {
+            color: #f39c12;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #f39c12;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #1a1a2e;
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .about-content,
+            .mission-vision-container {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚙️</span>
+                M&M ENGINEERING
+            </a>
+            <div class="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>About M&M Engineering</h1>
+            <p>Building South Africa's future with excellence, integrity, and innovation since 2014</p>
+        </div>
+    </section>
+
+    <section class="about-company">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>M&M Engineering (Pty) Ltd, also known as <strong>Mokala Moriti Engineering</strong>, is a 100% black-owned company established in 2014. Founded with humble beginnings, our company has grown steadily while maintaining our commitment to quality and professionalism.</p>
+                
+                <p>Our owner, <strong>Mrs DG Makhutle</strong>, is a qualified artisan with extensive industry experience. Under her leadership, we've positioned ourselves as a trusted partner for both government and private sector projects across South Africa.</p>
+                
+                <div class="highlight-box">
+                    <h3>Our Commitment</h3>
+                    <p>We are dedicated to creating job opportunities and improving the lives of our fellow South Africans through quality engineering services and community development initiatives.</p>
+                </div>
+                
+                <p>Today, M&M Engineering is poised for continued growth, ready to reach new frontiers in all business aspects while maintaining our core values of integrity, excellence, and social responsibility.</p>
+            </div>
+            <div class="about-image">
+                <div>Engineering Excellence Since 2014</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision">
+        <div class="mission-vision-container">
+            <div class="mission">
+                <h2>🎯 Our Mission</h2>
+                <ul>
+                    <li>To become a leading brand in the engineering industry</li>
+                    <li>To always deal fairly, ethically, and professionally despite challenges</li>
+                    <li>To maintain genuine commitment to excellence, profitability, and creating memorable experiences</li>
+                    <li>To encourage empowerment and teamwork in a goal-oriented setting</li>
+                    <li>To set a new standard of high integrity for all our competitors</li>
+                    <li>To foster unity and understanding with our clients for long-term relationships</li>
+                    <li>To strive for the best service in all situations</li>
+                    <li>To compete with the biggest companies in our industry</li>
+                    <li>To develop trust through excellent services</li>
+                </ul>
+            </div>
+            <div class="vision">
+                <h2>🚀 Our Vision</h2>
+                <ul>
+                    <li>Delivering innovative products and services</li>
+                    <li>Investing in our team members' growth and development</li>
+                    <li>Consistently delivering quality service to our clients</li>
+                    <li>Continuously improving our performance scorecard</li>
+                    <li>To be the first choice in national business solutions</li>
+                    <li>Exploring different business ventures to diversify our portfolio</li>
+                    <li>Challenging standards set in the business industry through excellence</li>
+                    <li>Providing and giving back to the community through job opportunities and feeding schemes</li>
+                    <li>Providing superior business solutions according to each client's needs</li>
+                    <li>Creating social awareness and striving towards poverty elimination</li>
+                    <li>Taking part in the growth of South African economy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="values">
+        <h2>Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">⚖️</div>
+                <h3>Integrity</h3>
+                <p>We conduct all business with honesty, transparency, and ethical practices, setting a high standard for our industry.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Teamwork</h3>
+                <p>We believe in collaboration, empowerment, and working together to achieve common goals and deliver exceptional results.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⭐</div>
+                <h3>Excellence</h3>
+                <p>We are committed to delivering superior quality in all our services, continuously improving and innovating.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🏘️</div>
+                <h3>Community</h3>
+                <p>We are dedicated to giving back, creating opportunities, and contributing to South Africa's growth and development.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🛡️</div>
+                <h3>Safety</h3>
+                <p>The health and safety of our employees is paramount, with zero tolerance for compromise in safety standards.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>Innovation</h3>
+                <p>We embrace new ideas, technologies, and approaches to deliver cutting-edge solutions to our clients.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="leadership">
+        <div class="leadership-container">
+            <h2>Our Leadership</h2>
+            <p>Meet the qualified artisan driving our vision forward</p>
+            
+            <div class="leader-card">
+                <div class="leader-image">
+                    <span>👷‍♀️</span>
+                </div>
+                <h3>Mrs DG Makhutle</h3>
+                <div class="leader-title">Owner & Qualified Artisan</div>
+                <p>With extensive experience in the engineering industry, Mrs Makhutle leads M&M Engineering with expertise, vision, and a commitment to excellence. As a qualified artisan, she brings hands-on knowledge and practical understanding to every project, ensuring the highest standards of quality and professionalism.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-cta">
+        <div class="contact-cta-content">
+            <h2>Ready to Work With Us?</h2>
+            <p>Contact M&M Engineering today to discuss your project requirements and discover how our expertise can bring your vision to life.</p>
+            <a href="contact.html" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>M&M Engineering</h3>
+                <p>Professional engineering solutions you can trust. Building South Africa's future, one project at a time.</p>
+                <p><strong>Mokala Moriti Engineering</strong></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Certifications</h3>
+                <p>CIDB: 10358090</p>
+                <p>CSD: MAAA1335161</p>
+                <p>VAT: 4730310663</p>
+                <p>Tax No: 9045246247</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📞 072 336 2422</p>
+                <p>✉️ admin@mmengineering.co.za</p>
+                <p>✉️ info@mmengineering.co.za</p>
+                <p>📍 18 Grasberg, Phase 4, Kathu, 8446</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 M&M Engineering (Pty) Ltd. All rights reserved. | Reg No: 2014/136513/07</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

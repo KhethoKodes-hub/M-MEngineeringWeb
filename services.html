@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | M&M Engineering | Professional Engineering Solutions</title>
+        <link rel="icon" href="assets/MMLogo.png" type="image/png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #f39c12;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+            color: white;
+            padding: 150px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(243, 156, 18, 0.03) 50px,
+                    rgba(243, 156, 18, 0.03) 51px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(243, 156, 18, 0.03) 50px,
+                    rgba(243, 156, 18, 0.03) 51px
+                );
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        /* Services Overview */
+        .services-overview {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .services-overview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .services-overview p {
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 5px solid #f39c12;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.1) 0%, transparent 100%);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-body {
+            padding: 0 2rem 2rem;
+        }
+
+        .service-features {
+            list-style-type: none;
+            margin: 1.5rem 0;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .service-cta {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            border: 2px solid #f39c12;
+        }
+
+        .service-cta:hover {
+            background: transparent;
+            color: #f39c12;
+        }
+
+        /* Process Section */
+        .process {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .process h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .process p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-step {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 3px solid #f39c12;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h3 {
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        /* Safety Commitment */
+        .safety-commitment {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .safety-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .safety-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+        }
+
+        .safety-text p {
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .safety-features {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .safety-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .safety-icon {
+            font-size: 2rem;
+            color: #f39c12;
+        }
+
+        .safety-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .cta-button.primary {
+            background: #f39c12;
+            color: white;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .cta-button.primary:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #f39c12;
+        }
+
+        .cta-button.secondary:hover {
+            background: #f39c12;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #f39c12;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #1a1a2e;
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .safety-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚙️</span>
+                M&M ENGINEERING
+            </a>
+            <div class="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Our Services</h1>
+            <p>Comprehensive engineering solutions tailored to meet your specific needs and exceed expectations</p>
+        </div>
+    </section>
+
+    <section class="services-overview">
+        <h2>Professional Engineering Solutions</h2>
+        <p>M&M Engineering offers a wide range of professional services across multiple engineering disciplines. With our team of qualified artisans and extensive experience, we deliver high-quality results for residential, commercial, and industrial projects.</p>
+        
+        <div class="services-grid">
+            <!-- Electrical Services -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical Services</h3>
+                    <p>Complete electrical solutions for all applications</p>
+                </div>
+                <div class="service-body">
+                    <p>Our comprehensive electrical services cover everything from initial design to installation and ongoing maintenance.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> Electrical system design and planning</li>
+                        <li><span class="feature-icon">✓</span> Complete electrical installations</li>
+                        <li><span class="feature-icon">✓</span> Wiring and cabling solutions</li>
+                        <li><span class="feature-icon">✓</span> Electrical maintenance and repairs</li>
+                        <li><span class="feature-icon">✓</span> Safety inspections and compliance</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- Air Conditioning -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">❄️</div>
+                    <h3>Air Conditioning</h3>
+                    <p>HVAC solutions for optimal climate control</p>
+                </div>
+                <div class="service-body">
+                    <p>Professional heating, ventilation, and air conditioning services to ensure comfortable environments year-round.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> HVAC system design and installation</li>
+                        <li><span class="feature-icon">✓</span> Air conditioning unit supply</li>
+                        <li><span class="feature-icon">✓</span> Regular maintenance services</li>
+                        <li><span class="feature-icon">✓</span> System repairs and troubleshooting</li>
+                        <li><span class="feature-icon">✓</span> Energy efficiency optimization</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- Building & Construction -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Building & Construction</h3>
+                    <p>Full-scale construction services</p>
+                </div>
+                <div class="service-body">
+                    <p>From foundation to completion, we deliver quality construction services with attention to detail and craftsmanship.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> New building construction</li>
+                        <li><span class="feature-icon">✓</span> Renovations and extensions</li>
+                        <li><span class="feature-icon">✓</span> Structural works</li>
+                        <li><span class="feature-icon">✓</span> Project management</li>
+                        <li><span class="feature-icon">✓</span> Quality assurance</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- Roof Construction -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">🏠</div>
+                    <h3>Roof Construction</h3>
+                    <p>Expert roofing solutions for all structures</p>
+                </div>
+                <div class="service-body">
+                    <p>Specialized roofing services including design, installation, and repair for residential and commercial buildings.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> Roof design and planning</li>
+                        <li><span class="feature-icon">✓</span> New roof installation</li>
+                        <li><span class="feature-icon">✓</span> Roof repairs and maintenance</li>
+                        <li><span class="feature-icon">✓</span> Waterproofing solutions</li>
+                        <li><span class="feature-icon">✓</span> Various roofing materials</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- Asbestos Removal -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">⚠️</div>
+                    <h3>Asbestos Removal</h3>
+                    <p>Safe and compliant asbestos management</p>
+                </div>
+                <div class="service-body">
+                    <p>Professional asbestos removal services following all health and safety regulations to ensure safe environments.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> Asbestos inspection and testing</li>
+                        <li><span class="feature-icon">✓</span> Safe removal procedures</li>
+                        <li><span class="feature-icon">✓</span> Proper disposal protocols</li>
+                        <li><span class="feature-icon">✓</span> Compliance with regulations</li>
+                        <li><span class="feature-icon">✓</span> Site safety management</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- General Supplier -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">📦</div>
+                    <h3>General Supplier</h3>
+                    <p>Quality materials and equipment supply</p>
+                </div>
+                <div class="service-body">
+                    <p>Reliable supply of quality materials, tools, and equipment for all your engineering and construction needs.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> Construction materials</li>
+                        <li><span class="feature-icon">✓</span> Electrical components</li>
+                        <li><span class="feature-icon">✓</span> Tools and equipment</li>
+                        <li><span class="feature-icon">✓</span> Safety gear and PPE</li>
+                        <li><span class="feature-icon">✓</span> Timely delivery</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+
+            <!-- Construction & Maintenance -->
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">🔧</div>
+                    <h3>Construction & Maintenance</h3>
+                    <p>Ongoing maintenance and support</p>
+                </div>
+                <div class="service-body">
+                    <p>Comprehensive maintenance services to keep your facilities in optimal condition and extend their lifespan.</p>
+                    <ul class="service-features">
+                        <li><span class="feature-icon">✓</span> Preventive maintenance programs</li>
+                        <li><span class="feature-icon">✓</span> Emergency repairs</li>
+                        <li><span class="feature-icon">✓</span> Facility upkeep</li>
+                        <li><span class="feature-icon">✓</span> System inspections</li>
+                        <li><span class="feature-icon">✓</span> 24/7 support availability</li>
+                    </ul>
+                    <a href="#contact" class="service-cta">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="process-container">
+            <h2>Our Service Process</h2>
+            <p>We follow a structured approach to ensure every project is completed efficiently, safely, and to the highest standards.</p>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation & Assessment</h3>
+                    <p>We begin with a thorough consultation to understand your requirements and conduct a detailed site assessment.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Planning & Quotation</h3>
+                    <p>Our team develops a comprehensive plan and provides a detailed quotation with transparent pricing.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Execution & Implementation</h3>
+                    <p>We execute the project with precision, adhering to timelines and maintaining open communication.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Quality Assurance & Handover</h3>
+                    <p>We conduct rigorous quality checks and provide proper documentation before project handover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="safety-commitment">
+        <div class="safety-content">
+            <div class="safety-text">
+                <h2>Safety Commitment</h2>
+                <p>At M&M Engineering, the health and safety of our employees, clients, and the public is our highest priority. We implement extensive safety procedures and maintain strict compliance with all regulations.</p>
+                
+                <div class="safety-features">
+                    <div class="safety-item">
+                        <div class="safety-icon">🛡️</div>
+                        <div>
+                            <h4>MHSA & OHS Compliance</h4>
+                            <p>Full adherence to Mine Health and Safety Act and Occupational Health Standards</p>
+                        </div>
+                    </div>
+                    <div class="safety-item">
+                        <div class="safety-icon">🧪</div>
+                        <div>
+                            <h4>Zero Tolerance Policy</h4>
+                            <p>Strict alcohol and drugs policy with random checks for all personnel</p>
+                        </div>
+                    </div>
+                    <div class="safety-item">
+                        <div class="safety-icon">👷</div>
+                        <div>
+                            <h4>Employee Protection</h4>
+                            <p>Comprehensive safety measures and proper PPE for all team members</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="safety-image">
+                <div>Your Safety Is Our Priority</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Contact us today for a free consultation and quotation. Our team is ready to discuss your requirements and provide professional engineering solutions.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-button primary">Get a Free Quote</a>
+                <a href="tel:0723362422" class="cta-button secondary">Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>M&M Engineering</h3>
+                <p>Professional engineering solutions you can trust. Building South Africa's future, one project at a time.</p>
+                <p><strong>Mokala Moriti Engineering</strong></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Certifications</h3>
+                <p>CIDB: 10358090</p>
+                <p>CSD: MAAA1335161</p>
+                <p>VAT: 4730310663</p>
+                <p>Tax No: 9045246247</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📞 072 336 2422</p>
+                <p>✉️ admin@mmengineering.co.za</p>
+                <p>✉️ info@mmengineering.co.za</p>
+                <p>📍 18 Grasberg, Phase 4, Kathu, 8446</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 M&M Engineering (Pty) Ltd. All rights reserved. | Reg No: 2014/136513/07</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
